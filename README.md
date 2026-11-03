@@ -1,7 +1,7 @@
 # MAI: Mentor AI Infrastructure for OpenCode
 
 > [!NOTE]
-> This repo is not yet ready for OpenCode v2 and runs on any version of OpenCode prior to v2. 
+> This repo is not yet ready for OpenCode v2 and runs on any version of OpenCode prior to v2.
 
 MAI is an opinionated [OpenCode](https://opencode.ai/) configuration for learning software development with AI. It is inspired by [Boot.dev](https://boot.dev/) and [PAI](https://github.com/danielmiessler/pai), with a mentor-first goal: use AI to strengthen reasoning and independent problem-solving, not merely to produce code quickly.
 
@@ -27,13 +27,13 @@ OpenCode
 
 ## Agent Roles
 
-| Agent               | Responsibility                                                                                                   |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| [Mentor Orchestrator](agents/mentor-orchestrator.md) | Classifies requests, retrieves only relevant learner context, and delegates to a specialist. |
-| [Mentor](agents/mentor.md) | Explains concepts, diagnoses errors, and gives the least help needed for progress. |
-| [Reviewer](agents/reviewer.md) | Reviews submitted work for correctness, design, security, and learning evidence without rewriting it by default. |
-| [Architect](agents/architect.md) | Explores system boundaries, data flow, constraints, and trade-offs. |
-| [Drill Instructor](agents/drill-instructor.md) | Creates focused exercises, evaluates attempts, and adjusts difficulty from observed results. |
+| Agent                                                | Responsibility                                                                                                   |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [Mentor Orchestrator](agents/mentor-orchestrator.md) | Classifies requests, retrieves only relevant learner context, and delegates to a specialist.                     |
+| [Mentor](agents/mentor.md)                           | Explains concepts, diagnoses errors, and gives the least help needed for progress.                               |
+| [Reviewer](agents/reviewer.md)                       | Reviews submitted work for correctness, design, security, and learning evidence without rewriting it by default. |
+| [Architect](agents/architect.md)                     | Explores system boundaries, data flow, constraints, and trade-offs.                                              |
+| [Drill Instructor](agents/drill-instructor.md)       | Creates focused exercises, evaluates attempts, and adjusts difficulty from observed results.                     |
 
 A pair-programmer prompt is included but disabled by default so the mentor-first workflow remains the primary path. OpenCode's built-in `explore` agent is used for codebase discovery where permitted.
 
@@ -48,7 +48,7 @@ The central loop is **diagnose → teach → practice → assess → reflect →
 
 ## Learner State
 
-Runtime learner state is written inside each active project under `.opencode/mentor/`. It can contain learner identifiers, project paths, goals, evidence, misconceptions, exercises, and reflections. 
+Runtime learner state is written inside each active project under `.opencode/mentor/`. It can contain learner identifiers, project paths, goals, evidence, misconceptions, exercises, and reflections.
 
 ## Prerequisites and Setup
 
@@ -99,3 +99,7 @@ These are guardrails, not a security sandbox. Inspect proposed commands and chan
 - `plugins/notifications.ts` calls `notify-send` for idle-session and permission-request desktop notifications. It is intended for Linux desktops with a notification daemon; remove the plugin from `opencode.json` elsewhere.
 
 The notification plugin tolerates command failures.
+
+---
+
+Read more at <https://davejpeters.net/work/opencode-mentor>
