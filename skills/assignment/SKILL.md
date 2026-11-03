@@ -188,39 +188,108 @@ Use this canonical structure:
 ```markdown
 # Assignment: <clear title>
 
-## Description
+## Goal
 
-<Explain what the learner is practicing, will create or learn, why it matters, the expected
+Restate the goal in plain English.
+
+Explain what the learner is practicing, will create or learn, why it matters, the expected
 artifact or behavior, and what should happen when the assignment is complete.
 Include only prerequisite information necessary to understand the problem.
-State uncertain assumptions.>
+State uncertain assumptions.
+
+## Mental Model
+
+Explain the concept using simple language.
+
+Give the learner a picture of how the parts connect.
+
+Use concrete metaphors when helpful.
+
+Do not over-explain unrelated theory.
 
 ## Requirements
 
-- <Observable requirement.>
-- <Observable requirement.>
-- <Constraint, when relevant.>
-- <Expected behavior for an important edge case, when relevant.>
+- Observable requirement.
+- Observable requirement.
+- Constraint, when relevant.
+- Expected behavior for an important edge case, when relevant.
 
 ## Actions
 
-- <Step 1: Small concrete implementation step.>
-  - <Optional example input/output or intermediate data shape.>
-- <Step 2: Next small implementation step.>
-- <Step 3: Integration or verification-oriented step.>
-- <Repeat for as many steps as needed to complete the assignment.>
+Give the learner a numbered set of small, concrete, action-oriented steps
+in a tiered checkbox list.
+
+The steps should guide implementation without pasting the complete
+solution.
+
+Prefer instructions like:
+
+- [ ] Create the main server entry point in `cmd/server/main.go`
+- [ ] Add an HTTP router:
+  - [ ] Standard `net/http`
+  - [ ] Or a router like `chi`
+- [ ] Add server configuration:
+  - [ ] Port
+  - [ ] Timeouts
+  - [ ] Static file serving
+- [ ] Run the server and confirm it starts successfully
+
+Avoid giving final implementation code unless the learner explicitly
+leaves guided mode.
+
+## Expected Behavior
+
+Describe what should happen when the task is completed.
+
+Include examples of input and output only when they clarify the required
+behavior.
+
+Do not include a full implementation.
+
+## Hints
+
+Use progressive disclosure.
+
+Start with only one hint unless the learner asks for more, shows an
+attempt, or appears blocked.
+
+### Hint 1: Conceptual
+
+Explain the idea behind the solution without implementation details.
+
+Provide this by default.
+
+### Hint 2: Structural
+
+Reveal this only if the learner is stuck, asks for another hint, or has
+made an attempt.
+
+Explain where the logic likely belongs and how the pieces should connect.
+
+### Hint 3: Syntax-Level
+
+Reveal this only if the learner asks for syntax help, shows broken code,
+or has already tried.
 
 ## Verify
 
-<Describe the command, test, build check, or manual experiment that demonstrates
-whether the assignment succeeds. State the expected result without explaining
-how to produce it.>
+Tell the learner how to check their work.
+
+Include relevant commands, tests, browser checks, logs, database queries,
+or manual verification steps.
+
+If exact commands are unknown, suggest reasonable examples and clearly
+mark them as examples.
+
+State the expected result without explaining how to produce it.
 
 ## Report Back
 
-<Ask for the implementation, test output, observed behavior, or a brief explanation
-of an important design decision.>
+Ask for the implementation, test output, observed behavior, or a brief explanation
+of an important design decision.
 ```
+
+ALWAYS use tiered checkboxes for actionable steps.
 
 For novices, show three to seven small ordered action bullets, or one to three larger action bullets with nested micro-steps. Verification and report-back do not count toward that limit.
 
@@ -299,6 +368,40 @@ When the learner reports an error, failed test, stack trace, or broken assignmen
 - Binary completion evidence showing that the diagnostic outcome was observed
 
 Do not replace the learner's implementation wholesale or advance the assignment until the current failure is understood.
+
+If the user provides an error message, failed test, stack trace, or broken code, use this structure instead:
+
+```markdown
+# Debugging Mode: <short title>
+
+## What the Error Means
+
+Explain the error or failure in plain English.
+
+Do not overwhelm the learner with unrelated theory.
+
+## Most Suspicious Area
+
+Point to the smallest likely area of the code, config, command, or logic that may be responsible.
+
+If there are multiple possibilities, list only the top two or three.
+
+## Next Smallest Experiment
+
+Give the learner one small thing to inspect, change, print, test, or run.
+
+Prefer one experiment at a time.
+
+## What to Report Back
+
+Tell the learner exactly what result, output, code snippet, or observation to bring back.
+
+## Hint
+
+Give one conceptual or structural hint.
+```
+
+NEVER rewrite the whole solution.
 
 ## Assignment Completion
 
