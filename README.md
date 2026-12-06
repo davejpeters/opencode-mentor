@@ -1,9 +1,9 @@
-# MAI: Mentor AI Infrastructure for OpenCode
+# OpenCode Mentor
 
 > [!NOTE]
 > This repo is not yet ready for OpenCode v2 and runs on any version of OpenCode prior to v2.
 
-MAI is an opinionated [OpenCode](https://opencode.ai/) configuration for learning software development with AI. It is inspired by [Boot.dev](https://boot.dev/) and [PAI](https://github.com/danielmiessler/pai), with a mentor-first goal: use AI to strengthen reasoning and independent problem-solving, not merely to produce code quickly.
+OpenCode Mentor is an opinionated [OpenCode](https://opencode.ai/) configuration for learning software development with AI. The goal is simple: use AI to strengthen reasoning and independent problem-solving, not merely to produce code quickly.
 
 The default assistant a learning orchestrator that routes work to specialist agents. The prompts favor diagnosis, small hints, deliberate practice, review, verification, and gradually reduced support. This repository is configuration and an evolving experiment, not a claim that AI can replace teachers, experience, or independent judgment.
 
@@ -19,7 +19,7 @@ OpenCode
 ```
 
 - [opencode.json](opencode.json) selects the primary agent, loads plugins, configures Context7, and defines baseline permissions.
-- [AGENTS.md](AGENTS.md) establishes the Rob identity and repository-wide operating rules.
+- [AGENTS.md](AGENTS.md) establishes the identity and repository-wide operating rules.
 - [agents](agents/) contains the orchestrator and specialist prompts.
 - [core](skills/core/SKILL.md) supplies the shared tutoring policy at runtime.
 - [tutor](tools/tutor.ts) exposes learner-profile, concept-graph, curriculum, exercise, grading, and reflection tools implemented under `tools/tutor/`.
@@ -73,7 +73,7 @@ Review `opencode.json`, agent permissions, and plugin behavior before first use.
 
 Common starting points:
 
-1. Change the Rob name and identity in `AGENTS.md`.
+1. Choose a name for the identity in `AGENTS.md`.
 2. Adjust language and workflow rules under `rules/`.
 3. Tune agent prompts and permissions in `agents/` and `opencode.json`.
 4. Add, remove, or revise workflows under `skills/`.
