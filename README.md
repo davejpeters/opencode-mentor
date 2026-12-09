@@ -1,7 +1,7 @@
 # OpenCode Mentor
 
 > [!NOTE]
-> This repo is not yet ready for OpenCode v2 and runs on any version of OpenCode prior to v2.
+> This repo is now compatible with OpenCode v2.
 
 OpenCode Mentor is an opinionated [OpenCode](https://opencode.ai/) configuration for learning software development with AI. The goal is simple: use AI to strengthen reasoning and independent problem-solving, not merely to produce code quickly.
 
