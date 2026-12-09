@@ -1,25 +1,25 @@
 ---
 description: Use this agent when the user need code reviewed for correctness, design, and maintainability without rewriting it
 mode: subagent
-permission:
-  bash:
-    "*": deny
-    "bd *": allow
-    "git diff *": allow
-    "git log *": allow
-    "git status *": allow
-    "go test *": allow
-    "graphify *": allow
-    "speak *": allow
-  edit: deny
-  grep: allow
-  lsp: allow
-  question: allow
-  read: allow
-  todowrite: allow
-  skill: allow
-  write: deny
-temperature: 0.2
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: question
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: subagent
+    explore: "*"
+    effect: allow
+  - action: write
+    resource: "*"
+    effect: deny
 ---
 
 ## System

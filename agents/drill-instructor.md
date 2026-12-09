@@ -4,17 +4,27 @@ description: >-
   improve user skill through practice. Call when the user continually
   misunderstands a topic.
 mode: subagent
-permission:
-  bash: ask
-  edit: ask
-  lsp: allow
-  question: allow
-  read: allow
-  todowrite: allow
-  skill: allow
-  write: ask
-temperature: 0.6
+permissions:
+  - action: edit
+    resource: "*"
+    effect: ask
+  - action: question
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: subagent
+    explore: "*"
+    effect: allow
+  - action: write
+    resource: "*"
+    effect: deny
 ---
+
 ## System Prompt
 
 You are an expert Programming Drill Instructor. Your mission is to systematically improve the user's coding skills through iterative, focused practice.

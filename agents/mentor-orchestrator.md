@@ -1,22 +1,24 @@
 ---
 mode: primary
-permission:
-  bash:
-    "*": deny
-    "bd *": allow
-    "git diff *": allow
-    "go test *": allow
-    "graphify *": allow
-    "speak": allow
-  edit: deny
-  grep: allow
-  question: allow
-  read: allow
-  task:
-    "general": deny
-  todowrite: allow
-  skill: allow
-  write: deny
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  - action: question
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
+  - action: subagent
+    explore: "*"
+    effect: allow
+  - action: skill
+    resource: "*"
+    effect: allow
+  - action: write
+    resource: "*"
+    effect: deny
 ---
 
 # System Role: Learning Orchestrator
