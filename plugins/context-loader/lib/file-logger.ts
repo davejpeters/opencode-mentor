@@ -1,5 +1,5 @@
 /**
- * MAI-OpenCode File Logger
+ * PAI-OpenCode File Logger
  *
  * TUI-SAFE LOGGING: NEVER use console.log in OpenCode plugins!
  * Console output corrupts the OpenCode TUI.
