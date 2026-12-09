@@ -1,0 +1,35 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "mentor-orchestrator",
+  "instructions": [
+    "rules/general.md"
+  ],
+  "share": "disabled",
+  "lsp": true,
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "speak", "effect": "allow" },
+    { "action": "shell", "resource": "bd *", "effect": "allow", },
+    { "action": "shell", "resource": "git diff *", "effect": "allow", },
+    { "action": "shell", "resource": "git log *", "effect": "allow", },
+    { "action": "shell", "resource": "git status *", "effect": "allow", },
+    { "action": "shell", "resource": "go test *", "effect": "allow", },
+    { "action": "shell", "resource": "go doc *", "effect": "allow" },
+    { "action": "shell", "resource": "graphify *", "effect": "allow" },
+    { "action": "webfetch", "resource": "*", "effect": "ask", },
+    { "action": "external_directory", "resource": "*", "effect": "ask", },
+    { "action": "edit", "resource": "*", "effect": "deny", },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "opencode_list_mcp_resources", "resource": "*", "effect": "allow" },
+    { "action": "opencode_read_mcp_resources", "resource": "*", "effect": "allow" },
+  ],
+  "plugins": [
+    "./plugins/context-loader/index.ts",
+  ],
+  "mcp": {
+    "servers": {
+      "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp", "disabled": false },
+      "codegraph": { "type": "local", "command": [ "codegraph", "serve", "--mcp" ], "disabled": false },
+    }
+  }
+}
